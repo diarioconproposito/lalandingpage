@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Perspectiva - Recibe tu guía gratis</title>
+    <!-- Incluimos Tailwind CSS para un diseño responsivo y atractivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Incluimos Font Awesome para el ícono de Instagram -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLmaskl7CVwN5SqkB3E+WjGvJ+wL7O7I7T7I7T7I7T7I7T7I7" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Definimos el color terracota personalizado */
+        .bg-terracotta {
+            background-color: #E2725B;
+        }
+        .hover\:bg-terracotta-dark:hover {
+            background-color: #C55D4A;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor principal de la landing page -->
+    <div class="bg-white rounded-xl shadow-2xl p-8 max-w-lg w-full text-center">
+        <!-- Título principal -->
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight">
+            Desafío de Perspectiva: Descubre un nuevo punto de vista.
+        </h1>
+        
+        <!-- Descripción del workbook -->
+        <p class="text-gray-600 text-lg mb-8">
+            Prepárate para expandir tu mente y ver el mundo de una forma totalmente diferente con nuestra guía gratuita.
+        </p>
+
+        <!-- Formulario para la captura de correo -->
+        <form id="emailForm" action="https://formspree.io/f/myzpllaj" method="POST" class="space-y-4">
+            <div>
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Escribe tu mejor correo electrónico..." 
+                    required 
+                    class="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-terracotta transition duration-300"
+                >
+            </div>
+            
+            <!-- CAMPO OCULTO AÑADIDO PARA LA REDIRECCIÓN AUTOMÁTICA -->
+            <!-- ¡IMPORTANTE! Reemplaza la URL de abajo con la de tu propia página de agradecimiento -->
+            <input type="hidden" name="_next" value="https://diarioconproposito.github.io/paginagradecimiento/" />
+            
+            <button 
+                type="submit" 
+                class="w-full px-6 py-3 bg-terracotta text-white font-bold text-lg rounded-lg shadow-lg hover:bg-terracotta-dark transform transition duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2"
+            >
+                Recibe tu guía gratis
+            </button>
+        </form>
+
+        <!-- Mensaje de confirmación (oculto por defecto) -->
+        <div id="successMessage" class="hidden mt-6 text-green-600 font-semibold text-lg">
+            ¡Gracias! Serás redirigido a la guía en un momento.
+        </div>
+
+        <!-- Enlace a Instagram -->
+        <div class="mt-6">
+            <a href="https://www.instagram.com/diario_con_proposito" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-terracotta transition-colors duration-300">
+                <i class="fab fa-instagram fa-2x"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Seleccionamos el formulario y el mensaje de éxito
+        const form = document.getElementById('emailForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Escuchamos el evento de envío del formulario
+        form.addEventListener('submit', async function(event) {
+            // Evitamos el envío por defecto para manejarlo con JavaScript
+            event.preventDefault();
+
+            // Deshabilitamos el botón para evitar múltiples envíos
+            const submitButton = form.querySelector('button');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+
+            const formData = new FormData(form);
+
+            // Reemplaza 'https://formspree.io/f/myzpllaj' con tu endpoint real
+            const formAction = form.action;
+
+            try {
+                // Hacemos el envío del formulario de forma asíncrona a Formspree
+                const response = await fetch(formAction, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Si el envío fue exitoso, Formspree redirigirá automáticamente.
+                    // Podemos simplemente mostrar un mensaje de éxito.
+                    form.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                } else {
+                    // Si hubo un error, mostramos un mensaje al usuario
+                    // Considera usar un modal en lugar de alert() en un entorno real.
+                    alert('Hubo un error al enviar tu correo. Por favor, inténtalo de nuevo.');
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Recibe tu guía gratis';
+                }
+            } catch (error) {
+                // Si la conexión falla, mostramos un mensaje
+                alert('Hubo un error de conexión. Por favor, revisa tu conexión a internet.');
+                submitButton.disabled = false;
+                submitButton.textContent = 'Recibe tu guía gratis';
+            }
+        });
+    </script>
+</body>
+</html>
